@@ -1,0 +1,5 @@
+# Ignore all SSL certificates — never commit private keys
+*
+!.gitignore
+!.gitkeep
+!README.md
