@@ -13,8 +13,6 @@ from apps.access.models import Role
 from apps.accounts.models import User
 from apps.companies.models import Company
 
-from ..models import PayrollCalendar
-
 BASE = "/api/v1/payroll"
 
 

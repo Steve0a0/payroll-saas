@@ -10,7 +10,6 @@ import {
 
 import {
   Users,
-  Mail,
   Building2,
   Shield,
   Settings,

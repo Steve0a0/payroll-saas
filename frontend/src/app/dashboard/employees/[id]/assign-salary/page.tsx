@@ -94,8 +94,8 @@ export default function AssignSalaryPage() {
       });
       toast.success("Salary structure assigned successfully");
       router.push(`/dashboard/employees/${employeeId}?tab=salary`);
-    } catch (err: any) {
-      toast.error(parseApiError(err?.body, "Failed to assign salary structure"));
+    } catch (err) {
+      toast.error(parseApiError((err as { body?: unknown })?.body, "Failed to assign salary structure"));
     } finally {
       setSaving(false);
     }

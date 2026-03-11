@@ -14,7 +14,7 @@ from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes, throttle_classes
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
@@ -68,6 +68,8 @@ def _invitation_response(invitation, raw_token, http_status=status.HTTP_201_CREA
     if getattr(django_settings, "DEBUG", False):
         data["accept_url"] = _build_accept_url(raw_token)
     return Response(data, status=http_status)
+
+
 User = get_user_model()
 
 

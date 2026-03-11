@@ -3,7 +3,6 @@ Validators for compensation data.
 """
 from decimal import Decimal
 from django.core.exceptions import ValidationError
-from django.db.models import Q
 
 
 def validate_structure_lines(lines_data) -> None:

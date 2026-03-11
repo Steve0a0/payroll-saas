@@ -8,10 +8,8 @@ PayPeriod — individual time slices within a financial year, generated
 from a calendar. Each period follows the status lifecycle:
    OPEN → LOCKED → CLOSED   (with optional unlock back to OPEN)
 """
-import uuid
 from django.conf import settings
 from django.db import models
-from django.utils import timezone as tz
 
 from apps.common.models import TimestampedModel
 

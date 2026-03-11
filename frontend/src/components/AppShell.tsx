@@ -16,7 +16,6 @@ import {
   Settings,
   Activity,
   LogOut,
-  Shield,
   LayoutDashboard,
   ChevronLeft,
   ChevronRight,
@@ -168,6 +167,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         setExpanded((prev) => ({ ...prev, [item.href]: true }));
       }
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   function toggleExpand(href: string) {

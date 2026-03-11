@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 
-from apps.access.models import Permission, Role, RolePermission, UserInvitation
+from apps.access.models import Permission, Role, UserInvitation
 from apps.companies.models import Company, CompanySettings
 
 User = get_user_model()

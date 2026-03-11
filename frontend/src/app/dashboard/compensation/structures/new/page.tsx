@@ -155,8 +155,8 @@ export default function NewStructurePage() {
       });
       toast.success("Salary structure created successfully");
       router.push("/dashboard/compensation/structures");
-    } catch (err: any) {
-      const msg = parseApiError(err?.body, "Failed to create structure");
+    } catch (err) {
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to create structure");
       toast.error(msg);
     } finally {
       setSaving(false);

@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth/context";
-import { api, ApiError } from "@/lib/api/client";
+import { api } from "@/lib/api/client";
 
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -217,7 +216,7 @@ function UsersContent() {
       toast.success("User disabled");
       fetchUsers();
     } catch (err) {
-      const msg = parseApiError((err as any)?.body, "Failed to disable user.");
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to disable user.");
       toast.error(msg);
     }
   };
@@ -228,7 +227,7 @@ function UsersContent() {
       toast.success("User re-enabled");
       fetchUsers();
     } catch (err) {
-      const msg = parseApiError((err as any)?.body, "Failed to re-enable user.");
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to re-enable user.");
       toast.error(msg);
     }
   };
@@ -245,7 +244,7 @@ function UsersContent() {
       setRoleChangeUser(null);
       fetchUsers();
     } catch (err) {
-      const msg = parseApiError((err as any)?.body, "Failed to change role.");
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to change role.");
       toast.error(msg);
     } finally {
       setRoleChangeLoading(false);

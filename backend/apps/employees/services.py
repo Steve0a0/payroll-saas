@@ -12,7 +12,7 @@ from django.db.models import Count, Q, QuerySet
 from apps.common.audit import log_audit_event
 from apps.companies.models import Company
 
-from .models import Department, Designation, Employee, Grade, Location
+from .models import Department, Employee
 
 logger = logging.getLogger(__name__)
 

@@ -28,7 +28,6 @@ from ..services import (
     close_salary_assignment,
     compute_salary_breakdown,
     get_assignment_history,
-    get_current_assignment,
 )
 
 

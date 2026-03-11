@@ -13,8 +13,6 @@ import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import {
   Table,
@@ -32,8 +30,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import type { EmployeeListItem, Department, PaginatedResponse } from "@/lib/types";
-import { UserPlus, Search, Filter } from "lucide-react";
+import type { EmployeeListItem, Department } from "@/lib/types";
+import { UserPlus, Search } from "lucide-react";
 import { toast } from "sonner";
 
 const STATUS_BADGE: Record<string, string> = {

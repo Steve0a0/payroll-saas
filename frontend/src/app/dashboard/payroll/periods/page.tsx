@@ -127,8 +127,8 @@ function PeriodsContent() {
       await payPeriodsApi.lock(id);
       toast.success("Period locked.");
       loadPeriods();
-    } catch (err: any) {
-      toast.error(parseApiError(err?.body, "Failed to lock period."));
+    } catch (err) {
+      toast.error(parseApiError((err as { body?: unknown })?.body, "Failed to lock period."));
     }
   }
 
@@ -137,8 +137,8 @@ function PeriodsContent() {
       await payPeriodsApi.unlock(id);
       toast.success("Period unlocked.");
       loadPeriods();
-    } catch (err: any) {
-      toast.error(parseApiError(err?.body, "Failed to unlock period."));
+    } catch (err) {
+      toast.error(parseApiError((err as { body?: unknown })?.body, "Failed to unlock period."));
     }
   }
 
@@ -148,8 +148,8 @@ function PeriodsContent() {
       await payPeriodsApi.close(id);
       toast.success("Period closed.");
       loadPeriods();
-    } catch (err: any) {
-      toast.error(parseApiError(err?.body, "Failed to close period."));
+    } catch (err) {
+      toast.error(parseApiError((err as { body?: unknown })?.body, "Failed to close period."));
     }
   }
 

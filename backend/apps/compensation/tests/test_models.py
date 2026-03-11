@@ -17,7 +17,6 @@ from apps.companies.models import Company
 from apps.employees.models import Employee
 
 from ..models import (
-    EmployeeSalaryAssignment,
     SalaryComponent,
     SalaryStructure,
     SalaryStructureLine,
@@ -224,7 +223,7 @@ class AssignmentModelTest(TestCase):
         )
 
     def test_assign_and_supersede(self):
-        from ..services import assign_salary_structure, get_current_assignment
+        from ..services import assign_salary_structure
 
         a1 = assign_salary_structure(
             employee=self.employee,
@@ -248,13 +247,13 @@ class AssignmentModelTest(TestCase):
     def test_get_current_assignment_with_as_of(self):
         from ..services import assign_salary_structure, get_current_assignment
 
-        a1 = assign_salary_structure(
+        assign_salary_structure(
             employee=self.employee,
             structure=self.structure,
             annual_ctc=Decimal("1000000"),
             effective_from=date(2024, 1, 1),
         )
-        a2 = assign_salary_structure(
+        assign_salary_structure(
             employee=self.employee,
             structure=self.structure,
             annual_ctc=Decimal("1200000"),

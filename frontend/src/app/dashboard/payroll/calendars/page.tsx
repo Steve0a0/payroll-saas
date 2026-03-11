@@ -145,8 +145,8 @@ export default function PayrollCalendarsPage() {
       }
       setDialogOpen(false);
       loadCalendars();
-    } catch (err: any) {
-      const msg = parseApiError(err?.body, "Failed to save calendar.");
+    } catch (err) {
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to save calendar.");
       toast.error(msg);
     } finally {
       setSaving(false);
@@ -159,8 +159,8 @@ export default function PayrollCalendarsPage() {
       await payrollCalendarsApi.delete(cal.id);
       toast.success("Calendar deleted.");
       loadCalendars();
-    } catch (err: any) {
-      const msg = parseApiError(err?.body, "Failed to delete calendar.");
+    } catch (err) {
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to delete calendar.");
       toast.error(msg);
     }
   }
@@ -186,8 +186,8 @@ export default function PayrollCalendarsPage() {
       toast.success(`Generated ${periods.length} periods for FY ${selectedYear}.`);
       setGenDialogOpen(false);
       loadCalendars();
-    } catch (err: any) {
-      const msg = parseApiError(err?.body, "Failed to generate periods.");
+    } catch (err) {
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to generate periods.");
       toast.error(msg);
     } finally {
       setGenerating(false);

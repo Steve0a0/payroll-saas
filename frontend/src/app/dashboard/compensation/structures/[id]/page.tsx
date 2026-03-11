@@ -12,7 +12,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -132,14 +131,6 @@ export default function StructureDetailPage({
     setLines((prev) => prev.filter((_, i) => i !== index));
   }
 
-  function getComponentName(cid: string) {
-    // Try loaded components first, then fall back to structure data
-    const fromList = components.find((c) => c.id === cid);
-    if (fromList) return fromList.name;
-    const fromStructure = structure?.lines.find((l) => l.component === cid);
-    return fromStructure?.component_name ?? "";
-  }
-
   const usedComponentIds = new Set(lines.map((l) => l.component));
 
   async function handleSave() {
@@ -168,8 +159,8 @@ export default function StructureDetailPage({
       });
       toast.success("Salary structure updated");
       await loadStructure();
-    } catch (err: any) {
-      const msg = parseApiError(err?.body, "Failed to update structure");
+    } catch (err) {
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to update structure");
       toast.error(msg);
     } finally {
       setSaving(false);
@@ -182,8 +173,8 @@ export default function StructureDetailPage({
       await salaryStructuresApi.delete(id);
       toast.success("Structure deleted");
       router.push("/dashboard/compensation/structures");
-    } catch (err: any) {
-      const msg = parseApiError(err?.body, "Failed to delete structure");
+    } catch (err) {
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to delete structure");
       toast.error(msg);
     }
   }

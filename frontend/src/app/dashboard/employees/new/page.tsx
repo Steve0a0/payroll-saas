@@ -84,11 +84,11 @@ export default function NewEmployeePage() {
       if (!payload.date_of_birth) delete payload.date_of_birth;
       if (!payload.date_of_joining) delete payload.date_of_joining;
 
-      const emp = await employeesApi.create(payload as any);
+      const emp = await employeesApi.create(payload as Record<string, unknown>);
       toast.success("Employee created successfully");
       router.push(`/dashboard/employees/${emp.id}`);
-    } catch (err: any) {
-      const msg = parseApiError(err?.body, "Failed to create employee");
+    } catch (err) {
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to create employee");
       toast.error(msg);
     } finally {
       setSaving(false);

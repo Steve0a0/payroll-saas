@@ -150,7 +150,7 @@ def _calc_annual(
 # ---------------------------------------------------------------------------
 def get_current_assignment(employee: Employee, as_of: Optional[date] = None) -> Optional[EmployeeSalaryAssignment]:
     """Return the effective salary assignment for an employee on a given date.
-    
+
     When as_of is provided, uses date-range matching (ignores is_active flag)
     to correctly handle historical lookups of superseded assignments.
     When as_of is None (today), filters by is_active=True for efficiency.

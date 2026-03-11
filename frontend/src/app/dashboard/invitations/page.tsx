@@ -6,21 +6,12 @@ import { api } from "@/lib/api/client";
 
 import { Button } from "@/components/ui/button";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { InviteUrlBanner } from "@/components/InviteUrlBanner";
 import {
   Loader2,
   RefreshCw,
   XCircle,
-  Mail,
   Send,
-  ChevronDown,
-  ListFilter,
 } from "lucide-react";
 import type { Invitation, PaginatedResponse } from "@/lib/types";
 import { parseApiError } from "@/lib/utils/parse-api-error";
@@ -120,7 +111,7 @@ function InvitationsContent() {
       toast.success("Invitation resent");
       fetchInvitations();
     } catch (err) {
-      const msg = parseApiError((err as any)?.body, "Failed to resend invitation.");
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to resend invitation.");
       toast.error(msg);
     }
   };
@@ -132,7 +123,7 @@ function InvitationsContent() {
       toast.success("Invitation revoked");
       fetchInvitations();
     } catch (err) {
-      const msg = parseApiError((err as any)?.body, "Failed to revoke invitation.");
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to revoke invitation.");
       toast.error(msg);
     }
   };

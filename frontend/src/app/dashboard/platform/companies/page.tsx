@@ -5,7 +5,6 @@ import { api, ApiError } from "@/lib/api/client";
 
 import { CreateCompanyDialog } from "@/components/CreateCompanyDialog";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -40,8 +39,6 @@ import {
   Globe,
   CheckCircle2,
   Clock,
-  XCircle,
-  MoreHorizontal,
   ChevronDown,
   ListFilter,
 } from "lucide-react";
@@ -165,7 +162,7 @@ function CompaniesContent() {
       toast.success("Company suspended");
       fetchCompanies();
     } catch (err) {
-      const msg = parseApiError((err as any)?.body, "Failed to suspend company.");
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to suspend company.");
       toast.error(msg);
     }
   };
@@ -176,7 +173,7 @@ function CompaniesContent() {
       toast.success("Company reactivated");
       fetchCompanies();
     } catch (err) {
-      const msg = parseApiError((err as any)?.body, "Failed to reactivate company.");
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to reactivate company.");
       toast.error(msg);
     }
   };
@@ -188,7 +185,7 @@ function CompaniesContent() {
       toast.success("Company disabled");
       fetchCompanies();
     } catch (err) {
-      const msg = parseApiError((err as any)?.body, "Failed to disable company.");
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to disable company.");
       toast.error(msg);
     }
   };

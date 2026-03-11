@@ -13,7 +13,7 @@ import {
   useReducer,
   type ReactNode,
 } from "react";
-import { api, ApiError } from "@/lib/api/client";
+import { api } from "@/lib/api/client";
 import { tokenStore } from "@/lib/auth/tokens";
 import type { AuthUser, LoginResponse } from "@/lib/types";
 

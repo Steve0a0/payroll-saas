@@ -10,7 +10,7 @@ from datetime import date
 from django.core.management.base import BaseCommand, CommandError
 
 from apps.companies.models import Company
-from apps.employees.models import Department, Designation, Employee, EmployeeBankDetail, EmployeeStatutoryDetail, Grade, Location
+from apps.employees.models import Department, Designation, Employee, Grade, Location
 
 
 SAMPLE_DEPARTMENTS = [
@@ -44,11 +44,36 @@ SAMPLE_LOCATIONS = [
 ]
 
 SAMPLE_EMPLOYEES = [
-    {"employee_id": "EMP001", "first_name": "Rahul", "last_name": "Sharma", "work_email": "rahul@example.com", "dept_code": "ENG", "desig_code": "SSE", "grade_code": "G3", "doj": "2022-03-15", "status": "active"},
-    {"employee_id": "EMP002", "first_name": "Priya", "last_name": "Patel", "work_email": "priya@example.com", "dept_code": "ENG", "desig_code": "SWE", "grade_code": "G2", "doj": "2023-01-10", "status": "active"},
-    {"employee_id": "EMP003", "first_name": "Amit", "last_name": "Kumar", "work_email": "amit@example.com", "dept_code": "HR", "desig_code": "HRM", "grade_code": "G4", "doj": "2021-07-01", "status": "active"},
-    {"employee_id": "EMP004", "first_name": "Sneha", "last_name": "Gupta", "work_email": "sneha@example.com", "dept_code": "FIN", "desig_code": "ACC", "grade_code": "G2", "doj": "2023-06-15", "status": "active"},
-    {"employee_id": "EMP005", "first_name": "Vikram", "last_name": "Singh", "work_email": "vikram@example.com", "dept_code": "SALES", "desig_code": "SE", "grade_code": "G1", "doj": "2024-01-05", "status": "draft"},
+    {
+        "employee_id": "EMP001", "first_name": "Rahul",
+        "last_name": "Sharma", "work_email": "rahul@example.com",
+        "dept_code": "ENG", "desig_code": "SSE", "grade_code": "G3",
+        "doj": "2022-03-15", "status": "active",
+    },
+    {
+        "employee_id": "EMP002", "first_name": "Priya",
+        "last_name": "Patel", "work_email": "priya@example.com",
+        "dept_code": "ENG", "desig_code": "SWE", "grade_code": "G2",
+        "doj": "2023-01-10", "status": "active",
+    },
+    {
+        "employee_id": "EMP003", "first_name": "Amit",
+        "last_name": "Kumar", "work_email": "amit@example.com",
+        "dept_code": "HR", "desig_code": "HRM", "grade_code": "G4",
+        "doj": "2021-07-01", "status": "active",
+    },
+    {
+        "employee_id": "EMP004", "first_name": "Sneha",
+        "last_name": "Gupta", "work_email": "sneha@example.com",
+        "dept_code": "FIN", "desig_code": "ACC", "grade_code": "G2",
+        "doj": "2023-06-15", "status": "active",
+    },
+    {
+        "employee_id": "EMP005", "first_name": "Vikram",
+        "last_name": "Singh", "work_email": "vikram@example.com",
+        "dept_code": "SALES", "desig_code": "SE", "grade_code": "G1",
+        "doj": "2024-01-05", "status": "draft",
+    },
 ]
 
 

@@ -12,8 +12,6 @@ import { Label } from "@/components/ui/label";
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import {
   Table,
@@ -88,13 +86,13 @@ export default function SalaryComponentsPage() {
   async function handleCreate() {
     setSaving(true);
     try {
-      await salaryComponentsApi.create(form as any);
+      await salaryComponentsApi.create(form as Record<string, unknown>);
       toast.success("Component created successfully");
       setDialogOpen(false);
       setForm({ name: "", code: "", component_type: "earning", category: "other", taxability: "taxable", is_statutory: false, is_proratable: true, is_pf_wage: false, is_esic_wage: false, is_pt_wage: false, is_gross_component: true, description: "" });
       await loadComponents();
-    } catch (err: any) {
-      const msg = parseApiError(err?.body, "Failed to create component");
+    } catch (err) {
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to create component");
       toast.error(msg);
     } finally {
       setSaving(false);
@@ -199,7 +197,7 @@ export default function SalaryComponentsPage() {
                         <label key={flag.key} className="flex items-center gap-2 text-sm cursor-pointer">
                           <input
                             type="checkbox"
-                            checked={(form as any)[flag.key]}
+                            checked={(form as Record<string, boolean>)[flag.key]}
                             onChange={(e) => setForm({ ...form, [flag.key]: e.target.checked })}
                             className="rounded"
                           />

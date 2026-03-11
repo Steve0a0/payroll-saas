@@ -16,10 +16,16 @@ router.register(r"employees", views.EmployeeViewSet, basename="employee")
 
 # Nested routes under /employees/<employee_pk>/
 bank_detail_list = views.EmployeeBankDetailViewSet.as_view({"get": "list", "post": "create"})
-bank_detail_detail = views.EmployeeBankDetailViewSet.as_view({"get": "retrieve", "put": "update", "patch": "partial_update", "delete": "destroy"})
+bank_detail_detail = views.EmployeeBankDetailViewSet.as_view({
+    "get": "retrieve", "put": "update",
+    "patch": "partial_update", "delete": "destroy",
+})
 
 document_list = views.EmployeeDocumentViewSet.as_view({"get": "list", "post": "create"})
-document_detail = views.EmployeeDocumentViewSet.as_view({"get": "retrieve", "put": "update", "patch": "partial_update", "delete": "destroy"})
+document_detail = views.EmployeeDocumentViewSet.as_view({
+    "get": "retrieve", "put": "update",
+    "patch": "partial_update", "delete": "destroy",
+})
 
 nested_urlpatterns = [
     path("<uuid:employee_pk>/bank-details/", bank_detail_list, name="employee-bank-list"),

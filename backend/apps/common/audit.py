@@ -4,8 +4,6 @@ Audit logging service — centralised helper for recording audit events.
 import logging
 from typing import Optional
 
-from django.conf import settings
-from django.contrib.auth import get_user_model
 from django.http import HttpRequest
 
 logger = logging.getLogger(__name__)

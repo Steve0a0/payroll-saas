@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth/context";
-import { api, ApiError } from "@/lib/api/client";
+import { api } from "@/lib/api/client";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,7 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Card,
@@ -32,8 +31,8 @@ function SettingsContent() {
   const { user } = useAuth();
   const isAdmin = user?.role_code === "company_admin";
 
-  const [company, setCompany] = useState<Company | null>(null);
-  const [settings, setSettings] = useState<CompanySettings | null>(null);
+  const [, setCompany] = useState<Company | null>(null);
+  const [, setSettings] = useState<CompanySettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 

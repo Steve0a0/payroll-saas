@@ -6,7 +6,6 @@ import logging
 from celery import shared_task
 from django.conf import settings
 from django.core.mail import send_mail
-from django.template.loader import render_to_string
 
 logger = logging.getLogger(__name__)
 
@@ -53,8 +52,10 @@ def send_invitation_email(self, invitation_id: str, raw_token: str):
             recipient_list=[invitation.email],
             fail_silently=False,
         )
-        logger.info("Invitation email sent to %s for company %s",
-                     invitation.email, invitation.company.name)
+        logger.info(
+            "Invitation email sent to %s for company %s",
+            invitation.email, invitation.company.name,
+        )
     except Exception as exc:
         logger.exception("Failed to send invitation email to %s", invitation.email)
         raise self.retry(exc=exc)

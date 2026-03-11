@@ -13,22 +13,86 @@ from apps.compensation.models import SalaryComponent
 
 DEFAULT_COMPONENTS = [
     # Earnings
-    {"name": "Basic Pay", "code": "BASIC", "component_type": "earning", "category": "basic", "taxability": "taxable", "is_statutory": False, "is_pf_wage": True, "is_esic_wage": True, "is_pt_wage": True},
-    {"name": "House Rent Allowance", "code": "HRA", "component_type": "earning", "category": "hra", "taxability": "partial", "is_statutory": False},
-    {"name": "Dearness Allowance", "code": "DA", "component_type": "earning", "category": "da", "taxability": "taxable", "is_statutory": False, "is_pf_wage": True, "is_esic_wage": True},
-    {"name": "Conveyance Allowance", "code": "CONV", "component_type": "earning", "category": "conveyance", "taxability": "exempt", "is_statutory": False},
-    {"name": "Medical Allowance", "code": "MED", "component_type": "earning", "category": "medical", "taxability": "exempt", "is_statutory": False},
-    {"name": "Special Allowance", "code": "SA", "component_type": "earning", "category": "special", "taxability": "taxable", "is_statutory": False},
-    {"name": "Leave Travel Allowance", "code": "LTA", "component_type": "earning", "category": "lta", "taxability": "partial", "is_statutory": False, "is_proratable": False},
-    {"name": "Bonus", "code": "BONUS", "component_type": "earning", "category": "bonus", "taxability": "taxable", "is_statutory": False, "is_proratable": False},
+    {
+        "name": "Basic Pay", "code": "BASIC", "component_type": "earning",
+        "category": "basic", "taxability": "taxable", "is_statutory": False,
+        "is_pf_wage": True, "is_esic_wage": True, "is_pt_wage": True,
+    },
+    {
+        "name": "House Rent Allowance", "code": "HRA",
+        "component_type": "earning", "category": "hra",
+        "taxability": "partial", "is_statutory": False,
+    },
+    {
+        "name": "Dearness Allowance", "code": "DA",
+        "component_type": "earning", "category": "da",
+        "taxability": "taxable", "is_statutory": False,
+        "is_pf_wage": True, "is_esic_wage": True,
+    },
+    {
+        "name": "Conveyance Allowance", "code": "CONV",
+        "component_type": "earning", "category": "conveyance",
+        "taxability": "exempt", "is_statutory": False,
+    },
+    {
+        "name": "Medical Allowance", "code": "MED",
+        "component_type": "earning", "category": "medical",
+        "taxability": "exempt", "is_statutory": False,
+    },
+    {
+        "name": "Special Allowance", "code": "SA",
+        "component_type": "earning", "category": "special",
+        "taxability": "taxable", "is_statutory": False,
+    },
+    {
+        "name": "Leave Travel Allowance", "code": "LTA",
+        "component_type": "earning", "category": "lta",
+        "taxability": "partial", "is_statutory": False,
+        "is_proratable": False,
+    },
+    {
+        "name": "Bonus", "code": "BONUS", "component_type": "earning",
+        "category": "bonus", "taxability": "taxable",
+        "is_statutory": False, "is_proratable": False,
+    },
     # Deductions
-    {"name": "Employee Provident Fund", "code": "PF_EMP", "component_type": "deduction", "category": "pf", "taxability": "exempt", "is_statutory": True, "statutory_rate": "0.1200", "is_gross_component": False},
-    {"name": "Employee ESI", "code": "ESI_EMP", "component_type": "deduction", "category": "esic", "taxability": "exempt", "is_statutory": True, "statutory_rate": "0.0075", "is_gross_component": False},
-    {"name": "Professional Tax", "code": "PT", "component_type": "deduction", "category": "pt", "taxability": "exempt", "is_statutory": True, "is_gross_component": False},
-    {"name": "TDS / Income Tax", "code": "TDS", "component_type": "deduction", "category": "tds", "taxability": "exempt", "is_statutory": True, "is_gross_component": False},
+    {
+        "name": "Employee Provident Fund", "code": "PF_EMP",
+        "component_type": "deduction", "category": "pf",
+        "taxability": "exempt", "is_statutory": True,
+        "statutory_rate": "0.1200", "is_gross_component": False,
+    },
+    {
+        "name": "Employee ESI", "code": "ESI_EMP",
+        "component_type": "deduction", "category": "esic",
+        "taxability": "exempt", "is_statutory": True,
+        "statutory_rate": "0.0075", "is_gross_component": False,
+    },
+    {
+        "name": "Professional Tax", "code": "PT",
+        "component_type": "deduction", "category": "pt",
+        "taxability": "exempt", "is_statutory": True,
+        "is_gross_component": False,
+    },
+    {
+        "name": "TDS / Income Tax", "code": "TDS",
+        "component_type": "deduction", "category": "tds",
+        "taxability": "exempt", "is_statutory": True,
+        "is_gross_component": False,
+    },
     # Employer contributions
-    {"name": "Employer Provident Fund", "code": "PF_ER", "component_type": "employer_contribution", "category": "pf", "taxability": "exempt", "is_statutory": True, "statutory_rate": "0.1200", "is_gross_component": False},
-    {"name": "Employer ESI", "code": "ESI_ER", "component_type": "employer_contribution", "category": "esic", "taxability": "exempt", "is_statutory": True, "statutory_rate": "0.0325", "is_gross_component": False},
+    {
+        "name": "Employer Provident Fund", "code": "PF_ER",
+        "component_type": "employer_contribution", "category": "pf",
+        "taxability": "exempt", "is_statutory": True,
+        "statutory_rate": "0.1200", "is_gross_component": False,
+    },
+    {
+        "name": "Employer ESI", "code": "ESI_ER",
+        "component_type": "employer_contribution", "category": "esic",
+        "taxability": "exempt", "is_statutory": True,
+        "statutory_rate": "0.0325", "is_gross_component": False,
+    },
 ]
 
 

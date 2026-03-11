@@ -9,8 +9,6 @@ Covers:
 - Period lock / unlock / close actions
 - Invalid transitions
 """
-from datetime import date
-
 from django.test import TestCase
 from rest_framework.test import APIClient
 
@@ -18,7 +16,7 @@ from apps.access.models import Role
 from apps.accounts.models import User
 from apps.companies.models import Company
 
-from ..models import PayPeriod, PayPeriodStatus, PayrollCalendar
+from ..models import PayPeriod, PayrollCalendar
 
 
 BASE = "/api/v1/payroll"

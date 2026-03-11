@@ -63,8 +63,8 @@ export default function SalaryPreviewPage() {
     try {
       const data = await salaryPreviewApi.preview(selectedStructure, annualCtc);
       setBreakdown(data);
-    } catch (err: any) {
-      const msg = err?.body?.detail || "Failed to compute preview";
+    } catch (err) {
+      const msg = (err as { body?: { detail?: string } })?.body?.detail || "Failed to compute preview";
       toast.error(msg);
     } finally {
       setLoading(false);

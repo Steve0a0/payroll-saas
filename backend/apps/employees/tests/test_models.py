@@ -259,10 +259,10 @@ class BankDetailTest(TestCase):
         self.assertEqual(str(b), "HDFC – 7890")
 
     def test_multiple_bank_accounts(self):
-        b1 = EmployeeBankDetail.objects.create(
+        EmployeeBankDetail.objects.create(
             employee=self.emp, bank_name="HDFC", account_number="1111", is_primary=True,
         )
-        b2 = EmployeeBankDetail.objects.create(
+        EmployeeBankDetail.objects.create(
             employee=self.emp, bank_name="SBI", account_number="2222", is_primary=False,
         )
         self.assertEqual(self.emp.bank_details.count(), 2)

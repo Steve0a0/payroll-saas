@@ -6,7 +6,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -41,7 +41,6 @@ import { toast } from "sonner";
 
 export default function EmployeeDetailPage() {
   const params = useParams();
-  const router = useRouter();
   const employeeId = params.id as string;
 
   const [employee, setEmployee] = useState<Employee | null>(null);
@@ -70,6 +69,7 @@ export default function EmployeeDetailPage() {
     if (!employeeId || employeeId === "new") return;
     loadEmployee();
     loadAssignments();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [employeeId]);
 
   async function loadEmployee() {
@@ -92,7 +92,7 @@ export default function EmployeeDetailPage() {
         notice_period_days: emp.notice_period_days,
         notes: emp.notes,
       });
-    } catch (err) {
+    } catch {
       toast.error("Failed to load employee");
     } finally {
       setLoading(false);
@@ -126,11 +126,11 @@ export default function EmployeeDetailPage() {
         notice_period_days: form.notice_period_days,
         notes: form.notes || "",
       };
-      await employeesApi.update(employeeId, payload as any);
+      await employeesApi.update(employeeId, payload as Record<string, unknown>);
       toast.success("Employee updated successfully");
       await loadEmployee();
-    } catch (err: any) {
-      const msg = parseApiError(err?.body, "Failed to save");
+    } catch (err) {
+      const msg = parseApiError((err as { body?: unknown })?.body, "Failed to save");
       toast.error(msg);
     } finally {
       setSaving(false);

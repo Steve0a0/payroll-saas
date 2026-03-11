@@ -3,18 +3,14 @@ Tenant isolation tests for the compensation app.
 
 Verifies that Company A cannot read or write Company B's compensation data.
 """
-from datetime import date
-from decimal import Decimal
-
 from django.test import TestCase
 from rest_framework.test import APIClient
 
 from apps.access.models import Role
 from apps.accounts.models import User
 from apps.companies.models import Company
-from apps.employees.models import Employee
 
-from ..models import SalaryComponent, SalaryStructure, SalaryStructureLine
+from ..models import SalaryComponent, SalaryStructure
 
 
 class CompensationTenantIsolationTest(TestCase):

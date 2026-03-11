@@ -16,9 +16,21 @@ platform_admin_urlpatterns = [
     path("companies/", views.platform_companies_view, name="platform-companies-list"),
     path("companies/<uuid:company_id>/", views.platform_company_detail_view, name="platform-company-detail"),
     path("companies/<uuid:company_id>/suspend/", views.platform_company_suspend_view, name="platform-company-suspend"),
-    path("companies/<uuid:company_id>/reactivate/", views.platform_company_reactivate_view, name="platform-company-reactivate"),
-    path("companies/<uuid:company_id>/disable/", views.platform_company_disable_view, name="platform-company-disable"),
-    path("companies/<uuid:company_id>/invite-admin/", views.platform_company_invite_admin_view, name="platform-company-invite-admin"),
+    path(
+        "companies/<uuid:company_id>/reactivate/",
+        views.platform_company_reactivate_view,
+        name="platform-company-reactivate",
+    ),
+    path(
+        "companies/<uuid:company_id>/disable/",
+        views.platform_company_disable_view,
+        name="platform-company-disable",
+    ),
+    path(
+        "companies/<uuid:company_id>/invite-admin/",
+        views.platform_company_invite_admin_view,
+        name="platform-company-invite-admin",
+    ),
 ]
 
 # Company-scoped routes
@@ -30,8 +42,16 @@ company_urlpatterns = [
     path("users/<uuid:user_id>/disable/", views.company_user_disable_view, name="company-user-disable"),
     path("users/<uuid:user_id>/reenable/", views.company_user_reenable_view, name="company-user-reenable"),
     path("invitations/", views.company_invitations_view, name="company-invitations-list"),
-    path("invitations/<uuid:invitation_id>/resend/", views.company_invitation_resend_view, name="company-invitation-resend"),
-    path("invitations/<uuid:invitation_id>/revoke/", views.company_invitation_revoke_view, name="company-invitation-revoke"),
+    path(
+        "invitations/<uuid:invitation_id>/resend/",
+        views.company_invitation_resend_view,
+        name="company-invitation-resend",
+    ),
+    path(
+        "invitations/<uuid:invitation_id>/revoke/",
+        views.company_invitation_revoke_view,
+        name="company-invitation-revoke",
+    ),
     path("settings/", views.company_settings_view, name="company-settings"),
     path("profile/", views.company_profile_view, name="company-profile"),
 ]

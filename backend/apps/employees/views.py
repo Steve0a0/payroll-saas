@@ -33,7 +33,7 @@ from .serializers import (
     GradeSerializer,
     LocationSerializer,
 )
-from .services import get_departments_for_company, get_org_chart
+from .services import get_org_chart
 
 
 # ---------------------------------------------------------------------------
@@ -161,7 +161,6 @@ class EmployeeViewSet(ReadAnyWriteAdmin, CompanyScopedMixin, viewsets.ModelViewS
                 {"detail": "date_of_exit is required."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        from datetime import date as date_type
         try:
             from django.utils.dateparse import parse_date
             exit_date = parse_date(date_of_exit)

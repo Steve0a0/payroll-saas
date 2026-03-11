@@ -5,7 +5,7 @@ from rest_framework import serializers
 
 from apps.companies.models import Company
 
-from .models import PayPeriod, PayPeriodStatus, PayrollCalendar
+from .models import PayPeriod, PayrollCalendar
 
 
 # ====================================================================

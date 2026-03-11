@@ -276,7 +276,7 @@ class TestInvitationServices:
             role=company_admin_role,
             invited_by=platform_admin,
         )
-        user = accept_invitation(
+        accept_invitation(
             raw_token=raw_token,
             first_name="First",
             last_name="Admin",

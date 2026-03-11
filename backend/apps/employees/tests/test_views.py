@@ -13,7 +13,6 @@ Covers:
 - Sensitive field masking in responses
 """
 from datetime import date
-from decimal import Decimal
 
 from django.test import TestCase
 from rest_framework.test import APIClient
@@ -21,12 +20,6 @@ from rest_framework.test import APIClient
 from apps.access.models import Role
 from apps.accounts.models import User
 from apps.companies.models import Company
-from apps.compensation.models import (
-    EmployeeSalaryAssignment,
-    SalaryComponent,
-    SalaryStructure,
-    SalaryStructureLine,
-)
 
 from ..models import Department, Employee, EmployeeBankDetail, EmployeeStatutoryDetail
 

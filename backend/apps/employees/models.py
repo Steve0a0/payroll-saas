@@ -2,7 +2,6 @@
 Employee Master models — Department, Designation, Employee, EmployeeBankDetail,
 EmployeeStatutoryDetail, EmployeeDocument.
 """
-import uuid
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
