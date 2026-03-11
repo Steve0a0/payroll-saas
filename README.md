@@ -76,7 +76,7 @@ Run these commands when cloning the project for the **first time**:
 ### 1. Clone the repository
 
 ```bash
-git clone <repo-url> payroll-saas
+git clone https://github.com/Steve0a0/payroll-saas.git payroll-saas
 cd payroll-saas
 ```
 
