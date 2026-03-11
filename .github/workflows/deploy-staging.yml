@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       # TODO: Configure your container registry (e.g., Docker Hub, GHCR, ECR)
       # - name: Log in to Container Registry
