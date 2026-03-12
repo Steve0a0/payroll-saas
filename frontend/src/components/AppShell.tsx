@@ -28,6 +28,9 @@ import {
   CalendarRange,
   CalendarDays,
   ClipboardList,
+  Clock,
+  FileSpreadsheet,
+  Upload,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -101,6 +104,21 @@ const NAV_ITEMS: NavItem[] = [
         href: "/dashboard/payroll/periods",
         icon: <ClipboardList className="h-3.5 w-3.5" />,
       },
+      {
+        label: "Attendance",
+        href: "/dashboard/payroll/attendance",
+        icon: <Clock className="h-3.5 w-3.5" />,
+      },
+      {
+        label: "Variable Inputs",
+        href: "/dashboard/payroll/variable-inputs",
+        icon: <FileSpreadsheet className="h-3.5 w-3.5" />,
+      },
+      {
+        label: "Imports",
+        href: "/dashboard/payroll/imports",
+        icon: <Upload className="h-3.5 w-3.5" />,
+      },
     ],
   },
   // Company management items (always last)
@@ -155,7 +173,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isSuperAdmin = user?.role_code === "platform_super_admin";
 
   const filteredNav = NAV_ITEMS.filter((item) => {
-    if (item.superAdminOnly && !isSuperAdmin) return false;
+    // Platform super admins see only non-scoped items + platform items
+    if (isSuperAdmin) {
+      if (item.scope === "company") return false;
+      return true;
+    }
+    // Regular users never see superAdminOnly items
+    if (item.superAdminOnly) return false;
     if (item.scope && user?.user_scope !== item.scope) return false;
     return true;
   });

@@ -101,6 +101,7 @@ function ChecklistItem({ label, status }: { label: string; status: string }) {
 function DashboardContent() {
   const { user } = useAuth();
   const firstName = user?.full_name?.split(" ")[0] || user?.email || "";
+  const isPlatformAdmin = user?.role_code === "platform_super_admin";
 
   return (
       <div className="space-y-6">
@@ -110,18 +111,24 @@ function DashboardContent() {
             Welcome back, {firstName}
           </h1>
           <p className="text-muted-foreground">
-            Here&apos;s an overview of your {user?.user_scope === "platform" ? "platform" : "payroll workspace"}.
+            Here&apos;s an overview of your {isPlatformAdmin ? "platform" : "payroll workspace"}.
           </p>
         </div>
 
         {/* Stat Cards */}
-        {user?.user_scope === "company" && (
+        {!isPlatformAdmin && user?.user_scope === "company" && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <StatCard
+              label="Employees"
+              value={0}
+              subtitle="Active employees"
+              borderColor="bg-blue-500"
+            />
             <StatCard
               label="Team Members"
               value={0}
               subtitle="Active users"
-              borderColor="bg-blue-500"
+              borderColor="bg-emerald-500"
             />
             <StatCard
               label="Invitations"
@@ -130,21 +137,15 @@ function DashboardContent() {
               borderColor="bg-amber-500"
             />
             <StatCard
-              label="Roles"
-              value={0}
-              subtitle="Defined roles"
-              borderColor="bg-emerald-500"
-            />
-            <StatCard
-              label="Status"
+              label="Company Status"
               value="Active"
-              subtitle="Company status"
+              subtitle="Current status"
               borderColor="bg-violet-500"
             />
           </div>
         )}
 
-        {user?.role_code === "platform_super_admin" && (
+        {isPlatformAdmin && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard
               label="Companies"
@@ -183,7 +184,7 @@ function DashboardContent() {
               </CardTitle>
             </CardHeader>
             <CardContent className="divide-y divide-border">
-              {user?.user_scope === "company" && (
+              {!isPlatformAdmin && user?.user_scope === "company" && (
                 <>
                   <QuickAction
                     icon={<UserPlus className="h-5 w-5 text-violet-600" />}
@@ -205,7 +206,7 @@ function DashboardContent() {
                   />
                 </>
               )}
-              {user?.role_code === "platform_super_admin" && (
+              {isPlatformAdmin && (
                 <>
                   <QuickAction
                     icon={<Building2 className="h-5 w-5 text-violet-600" />}
@@ -232,7 +233,7 @@ function DashboardContent() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {user?.user_scope === "company" ? (
+              {!isPlatformAdmin ? (
                 <div className="divide-y divide-border">
                   <ChecklistItem label="Set up your company profile" status="Pending" />
                   <ChecklistItem label="Invite team members" status="Pending" />

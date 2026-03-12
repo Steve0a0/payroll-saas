@@ -19,6 +19,12 @@ python manage.py makemigrations --noinput
 echo "Running database migrations..."
 python manage.py migrate --noinput
 
+# Auto-seed demo data on first run (idempotent — skips if already seeded)
+if [ "$AUTO_SEED" != "false" ]; then
+    echo "Seeding demo data (idempotent)..."
+    python manage.py seed_all || echo "Seed skipped or already applied."
+fi
+
 # Collect static files (skip in local dev with DEBUG=True)
 if [ "$DJANGO_DEBUG" != "True" ]; then
     echo "Collecting static files..."

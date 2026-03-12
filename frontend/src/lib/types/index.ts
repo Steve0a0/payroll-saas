@@ -449,6 +449,120 @@ export interface PayPeriodListItem {
   is_editable: boolean;
 }
 
+// ------------------------------------------------------------------ Attendance & Variable Inputs
+
+export type InputSource = "manual" | "csv_upload" | "api_sync";
+export type UploadType = "attendance" | "variable_input";
+export type UploadStatus = "received" | "validating" | "failed" | "partial" | "imported";
+
+export interface AttendanceInput {
+  id: string;
+  pay_period: string;
+  employee: string;
+  employee_code: string;
+  employee_name: string;
+  paid_days: string;
+  lop_days: string;
+  overtime_hours: string;
+  shift_allowance_amount: string;
+  source: InputSource;
+  uploaded_batch: string | null;
+  remarks: string;
+  created_by: string | null;
+  updated_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AttendanceInputListItem {
+  id: string;
+  pay_period: string;
+  employee: string;
+  employee_code: string;
+  paid_days: string;
+  lop_days: string;
+  overtime_hours: string;
+  shift_allowance_amount: string;
+  source: InputSource;
+}
+
+export interface VariableInput {
+  id: string;
+  pay_period: string;
+  employee: string;
+  employee_code: string;
+  employee_name: string;
+  component: string;
+  component_code: string;
+  component_name: string;
+  amount: string;
+  input_type: string;
+  description: string;
+  source: InputSource;
+  uploaded_batch: string | null;
+  created_by: string | null;
+  updated_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface VariableInputListItem {
+  id: string;
+  pay_period: string;
+  employee: string;
+  employee_code: string;
+  component: string;
+  component_code: string;
+  amount: string;
+  input_type: string;
+  source: InputSource;
+}
+
+export interface UploadBatch {
+  id: string;
+  pay_period: string;
+  upload_type: UploadType;
+  source: string;
+  status: UploadStatus;
+  file: string | null;
+  error_report: string | null;
+  total_rows: number;
+  success_rows: number;
+  failed_rows: number;
+  error_count: number;
+  notes: string;
+  created_by: string | null;
+  created_by_email: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface UploadBatchListItem {
+  id: string;
+  pay_period: string;
+  upload_type: UploadType;
+  status: UploadStatus;
+  total_rows: number;
+  success_rows: number;
+  failed_rows: number;
+  created_at: string;
+}
+
+export interface UploadRowError {
+  id: string;
+  batch: string;
+  row_number: number;
+  employee_code: string;
+  raw_row: Record<string, string>;
+  errors: string[] | Record<string, string>;
+}
+
+export interface BulkUpsertResult {
+  created: number;
+  updated: number;
+  total: number;
+}
+
 // ------------------------------------------------------------------ Generic
 export interface PaginatedResponse<T> {
   count: number;
