@@ -31,6 +31,9 @@ import {
   Clock,
   FileSpreadsheet,
   Upload,
+  Receipt,
+  FilePlus,
+  ListChecks,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -118,6 +121,26 @@ const NAV_ITEMS: NavItem[] = [
         label: "Imports",
         href: "/dashboard/payroll/imports",
         icon: <Upload className="h-3.5 w-3.5" />,
+      },
+    ],
+  },
+  // Claims & Reimbursements
+  {
+    label: "Claims",
+    href: "/dashboard/claims",
+    icon: <Receipt className="h-4 w-4" />,
+    scope: "company",
+    section: "CLAIMS",
+    children: [
+      {
+        label: "My Claims",
+        href: "/dashboard/claims",
+        icon: <FilePlus className="h-3.5 w-3.5" />,
+      },
+      {
+        label: "Claim Types",
+        href: "/dashboard/claim-types",
+        icon: <ListChecks className="h-3.5 w-3.5" />,
       },
     ],
   },

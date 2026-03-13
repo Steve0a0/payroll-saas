@@ -62,4 +62,7 @@ urlpatterns += [
 
     # ---------- Payroll ----------
     path("api/v1/payroll/", include("apps.payroll.urls")),
+
+    # ---------- Claims & Reimbursements ----------
+    path("api/v1/", include("apps.claims.urls")),
 ]

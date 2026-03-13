@@ -110,7 +110,7 @@ class Command(BaseCommand):
         )
 
         # 7. Compensation structures & assignments
-        self.stdout.write("7/8  Seeding compensation data...")
+        self.stdout.write("7/9  Seeding compensation data...")
         call_command(
             "seed_demo_compensation",
             company_subdomain=subdomain,
@@ -118,12 +118,16 @@ class Command(BaseCommand):
         )
 
         # 8. Payroll calendar & periods
-        self.stdout.write("8/8  Seeding payroll calendar...")
+        self.stdout.write("8/9  Seeding payroll calendar...")
         call_command(
             "seed_demo_payroll_calendar",
             company_subdomain=subdomain,
             verbosity=1,
         )
+
+        # 9. Claims & Reimbursements
+        self.stdout.write("9/9  Seeding claim types & sample claims...")
+        call_command("seed_claims", verbosity=1)
 
         company_email = f"companyadmin@{subdomain}.com"
         self.stdout.write(self.style.SUCCESS(

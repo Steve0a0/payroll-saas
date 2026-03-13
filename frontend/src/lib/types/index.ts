@@ -563,6 +563,90 @@ export interface BulkUpsertResult {
   total: number;
 }
 
+// ------------------------------------------------------------------ Claims
+
+export type ClaimTaxability = "taxable" | "non_taxable" | "partial";
+
+export type ClaimStatusType =
+  | "draft"
+  | "submitted"
+  | "under_review"
+  | "approved"
+  | "rejected"
+  | "paid"
+  | "cancelled";
+
+export interface ClaimType {
+  id: string;
+  code: string;
+  name: string;
+  description: string;
+  taxability: ClaimTaxability;
+  max_amount_per_claim: string | null;
+  max_amount_per_month: string | null;
+  requires_receipt: boolean;
+  requires_approval: boolean;
+  payout_component: string | null;
+  payout_component_name: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ClaimListItem {
+  id: string;
+  title: string;
+  claim_date: string;
+  claimed_amount: string;
+  approved_amount: string | null;
+  currency: string;
+  status: ClaimStatusType;
+  claim_type: string;
+  claim_type_name: string;
+  employee: string;
+  employee_name: string;
+  pay_period: string | null;
+  attachment_count: number;
+  submitted_at: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ClaimActionLogItem {
+  id: string;
+  action: string;
+  actor: string | null;
+  actor_email: string | null;
+  from_status: string;
+  to_status: string;
+  notes: string;
+  metadata: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface ClaimDetail extends ClaimListItem {
+  description: string;
+  approval_notes: string;
+  rejection_reason: string;
+  claim_type_detail: ClaimType;
+  reviewed_by: string | null;
+  reviewed_by_email: string | null;
+  variable_input: string | null;
+  paid_at: string | null;
+  action_logs: ClaimActionLogItem[];
+}
+
+export interface ClaimAttachment {
+  id: string;
+  original_filename: string;
+  content_type: string;
+  file_size: number;
+  notes: string;
+  uploaded_by: string | null;
+  created_at: string;
+}
+
 // ------------------------------------------------------------------ Generic
 export interface PaginatedResponse<T> {
   count: number;
